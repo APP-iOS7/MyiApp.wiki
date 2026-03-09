@@ -12,7 +12,6 @@
 
 - [앱 상태 흐름](앱-상태-흐름) - 진입점, 화면 전환 로직
 - [인증 흐름](인증-흐름) - Google/Apple 로그인, 회원 탈퇴
-- [TMA + TCA 재구성](TMA-TCA-재구성) - Tuist 모듈형 + TCA 아키텍처 계획
 
 ### 기능
 
@@ -39,4 +38,5 @@
 - [브랜치 전략](브랜치-전략) - Git Flow, feature/release/hotfix
 - [커밋 규칙](커밋-규칙) - Conventional Commits, 한글
 - [이슈 관리](이슈-관리) - GitHub Issues, 라벨, 작업 흐름
+- [프로젝트 관리](프로젝트-관리) - GitHub Projects, 마일스톤, 라벨
 - [릴리스 절차](릴리스-절차) - TestFlight, App Store

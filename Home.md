@@ -6,27 +6,27 @@
 
 ### 개발
 
-- [개발 환경 설정](개발/개발-환경-설정) - Xcode, Tuist, Firebase 설정
-- [폴더 구조](개발/폴더-구조) - 프로젝트 디렉터리 구조
-- [빌드 및 실행](개발/빌드-및-실행) - 빌드 방법, 첫 실행
+- [개발 환경 설정](개발-환경-설정) - Xcode, Tuist, Firebase 설정
+- [폴더 구조](폴더-구조) - 프로젝트 디렉터리 구조
+- [빌드 및 실행](빌드-및-실행) - 빌드 방법, 첫 실행
 
 ### 아키텍처
 
-- [MVVM 구조](아키텍처/MVVM-구조) - View-ViewModel-Service 계층
-- [Firebase 데이터 모델](아키텍처/Firebase-데이터-모델) - Firestore 컬렉션 구조
-- [앱 상태 흐름](아키텍처/앱-상태-흐름) - AppState, 화면 전환
-- [인증 흐름](아키텍처/인증-흐름) - Google/Apple 로그인, 회원 탈퇴
+- [MVVM 구조](MVVM-구조) - View-ViewModel-Service 계층
+- [Firebase 데이터 모델](Firebase-데이터-모델) - Firestore 컬렉션 구조
+- [앱 상태 흐름](앱-상태-흐름) - AppState, 화면 전환
+- [인증 흐름](인증-흐름) - Google/Apple 로그인, 회원 탈퇴
 
 ### 기능
 
-- [울음 분석](기능/울음-분석) - Core ML, CryAnalyzer, EmotionType
-- [기록 타입](기능/기록-타입) - Record, TitleCategory
-- [통계 및 차트](기능/통계-및-차트) - 일별/주별 차트, PDF
-- [육아 수첩](기능/육아-수첩) - Note, 일지/일정
+- [울음 분석](울음-분석) - Core ML, CryAnalyzer, EmotionType
+- [기록 타입](기록-타입) - Record, TitleCategory
+- [통계 및 차트](통계-및-차트) - 일별/주별 차트, PDF
+- [육아 수첩](육아-수첩) - Note, 일지/일정
 
 ### 운영
 
-- [브랜치 전략](운영/브랜치-전략) - feature 브랜치, 머지
-- [코드 리뷰 체크리스트](운영/코드-리뷰-체크리스트) - PR 시 확인 사항
-- [릴리스 절차](운영/릴리스-절차) - TestFlight, App Store
-- [트러블슈팅](운영/트러블슈팅) - 자주 발생하는 이슈 해결
+- [브랜치 전략](브랜치-전략) - feature 브랜치, 머지
+- [코드 리뷰 체크리스트](코드-리뷰-체크리스트) - PR 시 확인 사항
+- [릴리스 절차](릴리스-절차) - TestFlight, App Store
+- [트러블슈팅](트러블슈팅) - 자주 발생하는 이슈 해결

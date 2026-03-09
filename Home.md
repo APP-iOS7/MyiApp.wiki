@@ -10,9 +10,7 @@
 
 ### 아키텍처
 
-- [MVVM 구조](MVVM-구조) - View-ViewModel-Service 계층
-- [Firebase 데이터 모델](Firebase-데이터-모델) - Firestore 컬렉션 구조
-- [앱 상태 흐름](앱-상태-흐름) - AppState, 화면 전환
+- [앱 상태 흐름](앱-상태-흐름) - 진입점, 화면 전환 로직
 - [인증 흐름](인증-흐름) - Google/Apple 로그인, 회원 탈퇴
 
 ### 기능
@@ -22,11 +20,17 @@
 - [통계 및 차트](통계-및-차트) - 일별/주별 차트, PDF
 - [육아 수첩](육아-수첩) - Note, 일지/일정
 
+### 고민
+
+- [고민](고민) - 개발 과정의 고민, 검토 사항
+
+### ADR
+
+- [ADR](ADR) - Architecture Decision Records, 아키텍처 결정 기록
+
 ### 운영
 
 - [브랜치 전략](브랜치-전략) - Git Flow, feature/release/hotfix
 - [커밋 규칙](커밋-규칙) - Conventional Commits, 한글
 - [이슈 관리](이슈-관리) - GitHub Issues, 라벨, 작업 흐름
-- [코드 리뷰 체크리스트](코드-리뷰-체크리스트) - PR 시 확인 사항
 - [릴리스 절차](릴리스-절차) - TestFlight, App Store
-- [트러블슈팅](트러블슈팅) - 자주 발생하는 이슈 해결

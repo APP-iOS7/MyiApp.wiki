@@ -27,6 +27,7 @@
 ### ADR
 
 - [ADR](ADR) - Architecture Decision Records, 아키텍처 결정 기록
+- [Decision Log 템플릿](Decision-Log-Template) - 의사결정 기록용 템플릿
 
 ### 운영
 

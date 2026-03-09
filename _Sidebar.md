@@ -15,6 +15,7 @@
   * [고민](고민)
 * **ADR**
   * [ADR](ADR)
+  * [Decision Log 템플릿](Decision-Log-Template)
 * **운영**
   * [브랜치 전략](브랜치-전략)
   * [커밋 규칙](커밋-규칙)

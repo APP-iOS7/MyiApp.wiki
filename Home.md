@@ -23,6 +23,7 @@
 ### 학습
 
 - [학습란](학습란) - TMA, TCA, Tuist, Firebase 등 학습 자료
+- [2026-03-18 CI 포매터 설정](2026-03-18-CI-포매터-설정) - SwiftFormat, GitHub Actions, Tuist
 
 ### 고민
 

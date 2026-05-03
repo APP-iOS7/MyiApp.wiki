@@ -14,5 +14,6 @@
 ### 학습
 
 - [원격 이미지 캐싱 — 메모리 전용 ImageCache](이미지-캐싱-메모리-전용-ImageCache)
+- [원격 이미지 캐싱 — CachedAsyncImage](이미지-캐싱-CachedAsyncImage)
 
 ### 고민

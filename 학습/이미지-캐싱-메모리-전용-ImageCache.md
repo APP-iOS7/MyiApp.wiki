@@ -1,30 +1,29 @@
-# 이미지 캐싱 — Step 1: 메모리 전용 ImageCache
+# 이미지 캐싱 — 메모리 전용 URLDataCache
 
-> 시리즈: 원격 이미지 캐싱 직접 구현
-> 본 페이지는 시리즈 1단계 — **메모리 캐시 코어**를 만들기까지의 결정 격자를 회고한다.
-
-## 1. 출발점
+## 배경
 
 이슈 #213에서 두 가지 비효율이 명확해졌다.
 
 1. 같은 원격 이미지가 화면 재마운트마다 다시 다운로드됨 (캐싱 부재)
 2. 업로드 직후 같은 이미지를 또 다운로드함 (업로드/다운로드 분리)
 
-이번 단계의 목표는 **가장 작은 동작하는 캐시**.
+이 문서의 목표는 **가장 작은 동작하는 캐시**.
+
+## 목표
 
 > "같은 URL을 두 번째 호출하면 네트워크를 안 탄다"
 
-이 한 줄만 만족시킨다. 디스크 / SHA256 키 / LRU / in-flight 중복 제거 / 업로드 prime은 모두 후속 단계로 미뤘다.
+이 한 줄만 만족시킨다. 디스크 / SHA256 키 / LRU / in-flight 중복 제거 / 업로드 prime은 모두 별도 문서로 미뤘다.
 
-## 2. 결정해야 했던 것들
+## 설계 결정
 
-작은 캐시 하나에도 손에 들고 있던 결정 포인트가 5개 있었다. 각각 **어떤 옵션이 있었고**, **어떤 기준으로 보았으며**, **왜 그걸 골랐는지** 회고한다.
+작은 캐시 하나에도 검토한 결정 포인트가 4개 있었다. 각각 **어떤 옵션이 있었고**, **어떤 기준으로 보았으며**, **왜 그걸 골랐는지** 정리한다.
 
 ---
 
-### 2-1. 직접 구현 vs 라이브러리
+### 직접 구현 vs 라이브러리
 
-**손에 들고 있던 옵션**
+**옵션**
 
 - Kingfisher / SDWebImage / Nuke 같은 성숙한 OSS
 - 직접 구현
@@ -34,7 +33,7 @@
 | 기준               | 의미                                         |
 |--------------------|----------------------------------------------|
 | 의존성 무게        | 외부 SPM 모듈, 빌드 시간, lock 파일 영향     |
-| 마이그레이션 비용  | 라이브러리 변경/폐기 시 우리가 받을 충격     |
+| 마이그레이션 비용  | 라이브러리 변경/폐기 시 리스크               |
 | 우리 요구의 단순함 | 표시 frame 70~100x100, 변환 없음, 4곳만 사용 |
 | 학습 가치          | 코드를 직접 만지면서 얻는 이해               |
 
@@ -48,7 +47,7 @@ Kingfisher는 prefetch / 변환 / processor 체인 / Indicator 등 풀 기능. �
 
 ---
 
-### 2-2. 동시성 모델 — actor / class+lock / @MainActor / GlobalActor
+### 동시성 모델 — actor / class+lock / @MainActor / GlobalActor
 
 | 방식                                       | 핵심                     |
 |--------------------------------------------|--------------------------|
@@ -69,7 +68,7 @@ Kingfisher는 prefetch / 변환 / processor 체인 / Indicator 등 풀 기능. �
 
 - **class + lock**: 가능하지만 락 잡기/풀기를 사람이 챙겨야 — 미래에 메서드 하나 추가할 때 빠뜨리기 쉬움. 컴파일러가 막아주지 않음.
 - **@MainActor**: 다운로드 중에도 메인 점유. 작은 캐시여도 메인 부담 누적. UI와 가깝지만 인프라 코드 격리로는 과함.
-- **GlobalActor**: 우리는 ImageCache 인스턴스 하나만 보호하면 충분. 글로벌 격리 도메인은 명시할 이유 없음.
+- **GlobalActor**: 우리는 캐시 인스턴스 하나만 보호하면 충분. 글로벌 격리 도메인은 명시할 이유 없음.
 - **actor**: 컴파일 타임에 격리 강제 + `await`로 멈춤 지점이 시각적으로 보임 + 메인 비점유.
 
 **선택**: `actor`.
@@ -79,11 +78,11 @@ Kingfisher는 prefetch / 변환 / processor 체인 / Indicator 등 풀 기능. �
 - 여러 인스턴스를 같은 격리에 묶고 싶음 → `GlobalActor`
 - 동기 + thread-safety 무시 가능한 단순 케이스 → 일반 class
 
-> **주의 — actor reentrancy**: actor의 메서드는 `await` 지점에서 양보한다. 즉 `await URLSession.data(...)` 도중에 다른 호출자가 같은 메서드에 들어올 수 있다. 두 호출자가 같은 URL을 동시에 요청하면 둘 다 cache miss → 둘 다 다운로드.
+> **주의 — actor reentrancy**: actor의 메서드는 `await` 지점에서 양보한다. 즉 `await URLSession.data(...)` 도중에 다른 호출자가 같은 메서드에 들어올 수 있다. 두 호출자가 같은 URL을 동시에 요청하면 둘 다 cache miss → 둘 다 다운로드. (in-flight 중복 제거 문서에서 해결)
 
 ---
 
-### 2-3. 자료구조 — Dictionary / NSCache / 커스텀 LRU
+### 자료구조 — Dictionary / NSCache / 커스텀 LRU
 
 - `Dictionary<URL, Data>`
 - `NSCache<NSURL, NSData>`
@@ -106,17 +105,17 @@ Kingfisher는 prefetch / 변환 / processor 체인 / Indicator 등 풀 기능. �
 
 **선택**: NSCache.
 
-**기준에 비춰**:
-- 메모리 압박 자동 대응 ← OS와 협조 가장 자연스러움
+**근거**:
+- 메모리 압박 자동 대응 ← OS와의 협조가 가장 자연스럽다
 - byte 한도(`totalCostLimit = 100MB`) 한 줄로 끝
 - 구현 비용 0
-- `as NSURL` / `as NSData` 캐스팅은 두 줄 — 받아들일 만함
+- `as NSURL` / `as NSData` 캐스팅은 두 줄 — 감수할 만하다
 
 **언제 커스텀 LRU**: NSCache의 evict 정책이 우리 요구와 어긋날 때. 예: 큰 이미지가 너무 빨리 비워진다, evict 순서를 정확히 제어해야 한다 등.
 
 ---
 
-### 2-4. NSCache의 cost 단위 — byte / 1 (count)
+### NSCache의 cost 단위 — byte / 1 (count)
 
 **옵션**
 
@@ -126,17 +125,15 @@ Kingfisher는 prefetch / 변환 / processor 체인 / Indicator 등 풀 기능. �
 
 **판단**: byte. 이미지 크기 편차가 큼(70x70 프로필 30KB ↔ 2000x2000 사진 200KB). 개수 한도는 큰 이미지가 메모리를 잠식하는 케이스를 못 막음. byte로 잡으면 `totalCostLimit = 100 * 1024 * 1024`이 정확히 100MB 한도로 동작.
 
----
-
-## 3. 결과 코드
+## 결과 코드
 
 위 결정들을 모은 결과:
 
 ```swift
 import Foundation
 
-public actor ImageCache {
-    public static let shared = ImageCache()
+public actor URLDataCache {
+    public static let shared = URLDataCache()
 
     private let memoryCache: NSCache<NSURL, NSData> = {
         let cache = NSCache<NSURL, NSData>()
@@ -156,7 +153,7 @@ public actor ImageCache {
               httpResponse.statusCode == 200,
               !data.isEmpty
         else {
-            throw ImageCacheError.invalidResponse
+            throw URLDataCacheError.invalidResponse
         }
 
         memoryCache.setObject(data as NSData, forKey: url as NSURL, cost: data.count)
@@ -164,7 +161,7 @@ public actor ImageCache {
     }
 }
 
-public enum ImageCacheError: Error {
+public enum URLDataCacheError: Error {
     case invalidResponse
 }
 ```

@@ -1,17 +1,5 @@
 ## MyiApp Wiki
 
-- [Home](Home)
-- [Todo](Todo)
-- [Portfolio](Portfolio)
-
-## Project
-
-- [Note Migration](NoteMigration)
-- [DiaryPhoto Pipeline Evolution](DiaryPhoto-PipelineEvolution)
-- [Commit Convention](COMMIT_CONVENTION)
-
-## Learning
-
 ### Image Caching
 
 1. [Memory-only ImageCache](이미지-캐싱-메모리-전용-ImageCache)

@@ -13,7 +13,12 @@
 
 ### 학습
 
-- [원격 이미지 캐싱 — 메모리 전용 ImageCache](이미지-캐싱-메모리-전용-ImageCache)
-- [원격 이미지 캐싱 — CachedAsyncImage](이미지-캐싱-CachedAsyncImage)
+- [이미지 캐싱 — 메모리 전용 URLDataCache](이미지-캐싱-메모리-전용-ImageCache)
+- [이미지 캐싱 — CachedAsyncImage 뷰](이미지-캐싱-CachedAsyncImage)
+- [이미지 캐싱 — 디스크 영속화 + SHA256 키](이미지-캐싱-디스크-영속화)
+- [이미지 캐싱 — 디스크 용량 LRU 관리](이미지-캐싱-LRU)
+- [이미지 캐싱 — in-flight 중복 제거](이미지-캐싱-in-flight-중복-제거)
+- [이미지 캐싱 — 업로드 prime](이미지-캐싱-업로드-prime)
+- [이미지 캐싱 — 첫 frame 깜빡임 제거](이미지-캐싱-깜빡임-제거)
 
 ### 고민
